@@ -583,6 +583,17 @@ body {
       #733be9);
   border-color: #ec74ef;
 }
+#clip {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  margin: 12px 0;
+  border-radius: 14px;
+  background: #000;
+}
+#clip[hidden] {
+  display: none;
+}
 #snapshot {
   width: 100%;
   max-height: 59dvh;
@@ -1029,4 +1040,16 @@ button{border-color:#454547}
 @font-face{font-family:"Manrope";font-weight:400 800;font-display:swap;src:url("../fonts/m-cyr.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Manrope";font-weight:400 800;font-display:swap;src:url("../fonts/m-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
 @font-face{font-family:"Manrope";font-weight:400 800;font-display:swap;src:url("../fonts/m-lat.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-body,button,.sel,input{font-family:"Manrope",Arial,sans-serif;font-variant-numeric:lining-nums}h1,h2,.ask b,.ask h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}/*/f*//*g*/.glass,.ask{border:1px solid #d8b46a99!important}/*/g*/
+body,button,.sel,input{font-family:"Manrope",Arial,sans-serif;font-variant-numeric:lining-nums}h1,h2,.ask b,.ask h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}/*/f*//*g*/.glass,.ask{border:1px solid #d8b46a99!important}/*/g*/#saveImage {
+  width: 100%;
+  min-height: 54px;
+  color: #17130a !important;
+  background: linear-gradient(100deg, #d8b46a, #f6e3b0, #d8b46a) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+}
+#saveImage[hidden] {
+  display: none !important;
+}

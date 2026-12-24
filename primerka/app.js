@@ -11,11 +11,15 @@ function show(title, lines, mode = "") {
     $("details").append(p);
   }
   $("snapshot").hidden = mode !== "photo";
+  $("clip").hidden = mode !== "clip";
+  if (mode !== "clip") $("clip").pause();
+  $("saveImage").textContent = mode === "clip" ? "Сохранить видео" : "Открыть меню сохранения";
   $("saveImage").hidden = true;
   $("sharing").hidden = mode !== "share";
   if (!modal.open) modal.showModal();
 }
 $("close").onclick = () => modal.close();
+modal.addEventListener("close", () => $("clip").pause());
 const touch = navigator.maxTouchPoints > 0;
 let imageUrl;
 function previewImage(file) {
@@ -37,6 +41,36 @@ function previewImage(file) {
   }
   status.textContent = "";
 }
+// Видео на телефоне: ссылка на скачивание там открывает пустой плеер, поэтому показываем ролик и системное меню
+let clipUrl;
+function previewVideo(file) {
+  const clip = $("clip"), data = { files: [file] };
+  const can = !!(navigator.share && navigator.canShare && navigator.canShare(data));
+  const site = "Откройте сайт led-media-group.github.io в Safari или Chrome и запишите ролик ещё раз.";
+  show("Сохранить видео", [can ? "Нажмите «Сохранить видео» и в меню выберите «Сохранить видео» или «Сохранить в Файлы». Оттуда же ролик можно отправить." : "Этот браузер не даёт сохранить ролик. " + site], "clip");
+  clip.onerror = () => {
+    $("details").textContent = "Ролик не удалось записать в этом браузере. " + site;
+    clip.hidden = true;
+    $("saveImage").hidden = true;
+  };
+  if (clipUrl) URL.revokeObjectURL(clipUrl);
+  clipUrl = URL.createObjectURL(file);
+  clip.src = clipUrl;
+  clip.play().catch(() => {
+  });
+  if (can) {
+    $("saveImage").hidden = false;
+    $("saveImage").onclick = async () => {
+      try {
+        await navigator.share(data);
+      } catch (e) {
+        if (e.name !== "AbortError") $("details").textContent = "Меню сохранения не открылось. " + site;
+      }
+    };
+  }
+  status.textContent = "";
+}
+const preview = (file) => file.type.startsWith("video") ? previewVideo(file) : previewImage(file);
 function output(video) {
   const surface = document.createElement("canvas"), r = aspect();
   const length = video ? matchMedia("(pointer:coarse)").matches ? 1280 : 1920 : 2880;
@@ -54,7 +88,8 @@ async function record() {
   if (isVideo()) await $("film").play();
   const stream = canvas.captureStream(25);
   let recorder;
-  for (const mimeType of ["video/mp4;codecs=avc1.42E01F", "video/mp4", "video/webm;codecs=vp8", "video/webm", ""]) {
+  const large = Math.ceil(canvas.width / 16) * Math.ceil(canvas.height / 16) > 3600;
+  for (const mimeType of [...large ? ["video/mp4;codecs=avc1.640028", "video/mp4;codecs=avc1.4D0028", "video/mp4;codecs=avc1.42E028"] : ["video/mp4;codecs=avc1.42E01F"], "video/mp4", "video/webm;codecs=vp8", "video/webm", ""]) {
     if (mimeType && !MediaRecorder.isTypeSupported(mimeType)) continue;
     try {
       recorder = new MediaRecorder(stream, { ...mimeType ? { mimeType } : {}, videoBitsPerSecond: 65e5 });
@@ -144,7 +179,7 @@ async function send(file) {
       }
     }
   }
-  download(file);
+  touch ? preview(file) : download(file);
 }
 async function prepare(video, share) {
   var _a;
@@ -160,15 +195,15 @@ async function prepare(video, share) {
   status.textContent = video ? "Запись · оставьте страницу открытой на 8 с" : "Подготовка фото…";
   try {
     const file = await (video ? record() : photo());
-    if (touch && !video && !share) {
-      previewImage(file);
+    if (touch && !share) {
+      preview(file);
       return;
     }
     if (share && navigator.maxTouchPoints > 0 && ((_a = navigator.canShare) == null ? void 0 : _a.call(navigator, { files: [file] }))) {
       pending = file;
       $("share").lastChild.textContent = "Отправить файл";
       status.textContent = "Готово. Нажмите «Отправить файл» для выбора приложения.";
-    } else download(file);
+    } else touch ? preview(file) : download(file);
   } catch (e) {
     status.textContent = e.message || "Ошибка сохранения.";
   } finally {

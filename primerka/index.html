@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121213"><title>Примерка LED-экрана · LED Media Group</title>
+<link rel="icon" href="logo.webp"><link rel="stylesheet" href="style.css">
+
+</head><body>
+<script>if(window.parent!==window)document.documentElement.classList.add("emb")</script>
+<header><div class="wrap row"><span id="brand"><img id="mark" src="logo.webp" alt="LED Media Group" width="110" height="72"></span><a class="back" href="../">← К расчёту</a></div></header>
+<main class="wrap">
+<div class="row heading"><h1>Примерка <span>LED-экрана</span></h1></div>
+<div class="ask" id="ask"><div class="asktext"><b>Поставьте своё фото</b><small>Снимите здание на телефон или выберите фото из галереи</small></div><svg class="arrow" viewBox="0 0 64 24" aria-hidden="true"><path d="M3 12h56M49 3l11 9-11 9"/></svg><button id="upload" data-icon="upload">Загрузить фото здания</button></div>
+<input type="file" id="photo" accept="image/*" hidden><input type="file" id="ad" accept="image/*,video/*" hidden>
+<div class="layout"><div>
+<article id="viewer" class="glass">
+<div class="tools row"><button id="night" aria-pressed="false" data-icon="moon">Ночной режим</button><button id="replay" data-icon="play">Сборка</button><button id="edit" aria-pressed="false" data-icon="move">Разместить</button><button id="expand" data-icon="expand" aria-label="Развернуть"></button></div>
+<div id="stage"><canvas id="view" aria-label="Примерка на фасаде"></canvas><button id="play" hidden>▶ Включить видео</button></div>
+<div class="strip"><button class="thumb chosen" aria-label="Ролик LED Media Group" data-src="demo.mp4">▶</button><button class="thumb" aria-label="Волна" data-src="wave.jpg"></button><button id="fit" aria-pressed="false">Весь кадр</button></div>
+<div class="picks"><label>Реклама на экране<select class="sel" id="s_ad"><option value="0">Ролик LED Media Group</option><option value="1">Яркая заставка</option><option value="own" hidden disabled>Ваш ролик</option></select></label><label>Время суток<select class="sel" id="s_night"><option value="0">День</option><option value="1">Ночь</option></select></label><label>Кадр рекламы<select class="sel" id="s_fit"><option value="0">На весь экран</option><option value="1">Целиком, без обрезки</option></select></label></div>
+<div class="askad" id="askad"><svg class="arrow" viewBox="0 0 64 24" aria-hidden="true"><path d="M3 12h56M49 3l11 9-11 9"/></svg><button id="own" data-icon="film">Поставьте свой ролик</button></div>
+</article>
+<div class="row foot"><small id="hint">Перетащите экран. Для подгонки углов нажмите «Разместить».</small><button class="plain" id="restore" hidden>Вернуть бизнес-центр</button></div>
+</div>
+<div class="side">
+<aside class="glass"><div class="row"><h2>Параметры</h2><button class="plain" id="reset" data-icon="reset">Сбросить</button></div>
+<label for="w" class="row">Ширина </label><input id="w" type="range" min="1" max="6" step="0.5" value="3">
+<label for="h" class="row">Высота </label><input id="h" type="range" min="0.5" max="4" step="0.5" value="2">
+<label for="l" class="row">Яркость <output id="lv"></output></label><input id="l" type="range" min="10" max="100" step="1" value="85">
+</aside>
+<section class="glass save"><h2>Сохранить примерку</h2>
+<div class="buttons"><button id="jpg" data-icon="photo">Сохранить фото</button><button id="movie" data-icon="film">Скачать видео</button></div>
+<button id="share" data-icon="share">Поделиться</button><small id="status" role="status"></small></section>
+</div></div></main>
+<video id="film" muted loop playsinline preload="none"></video>
+<dialog id="modal" class="glass"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Закрыть">×</button></div><div id="details"></div>
+<img id="snapshot" alt="Готовая примерка" hidden><button id="saveImage" class="primary" hidden>Открыть меню сохранения</button>
+<div id="sharing" hidden><button id="sharePhoto">Фото</button><button id="shareMovie">Видео · 8 сек</button></div></dialog>
+<script type="module" src="app.js"></script></body></html>

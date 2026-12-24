@@ -5,7 +5,7 @@ const img = (src) => {
   a.src = src;
   return a;
 };
-const mall = img("office.webp"), poster = img("poster.jpg");
+const mall = img("office.webp"), sign = img("sign.webp"), poster = img("poster.jpg");
 const buffer = document.createElement("canvas"), bc = buffer.getContext("2d");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let bg = mall, ad = video, demo = true, edit = false, drag, fit = false, night = false, dark = 0;
@@ -67,7 +67,7 @@ function place() {
   stage.style.aspectRatio = String(ratio);
   stage.style.setProperty("--ratio", ratio);
   stage.style.maxWidth = bg === mall ? "none" : Math.max(180, innerHeight * 0.66 * ratio) + "px";
-  center = bg === mall ? [0.501, 0.418] : [0.5, 0.5];
+  center = bg === mall ? [0.501, 0.482] : [0.5, 0.5];
   pts = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]];
   const mw = Number($("w").max) + 0.4, mh = Number($("h").max) + 0.4;
   scale = bg === mall ? Math.min(1 / 11.3, 1 / mw, 1 / ratio / mh) : Math.min(1 / mw, 1 / ratio / mh);
@@ -188,23 +188,19 @@ function content(w, h, l, t, exporting) {
   return true;
 }
 function roofSign(c, W, H, nightLevel) {
-  const logo = $("mark");
-  if (!logo.naturalWidth) return;
+  if (!sign.naturalWidth) return;
+  const k = H / 940;
   c.save();
-  c.translate(W * 0.5, H * 0.216);
-  c.scale(H / 940, H / 940);
+  c.translate(W * 0.5, 0);
+  c.scale(k, k);
   c.fillStyle = "#283544";
-  for (const x of [-103, -58, 7, 48]) c.fillRect(x, -61, 5, 62);
-  c.fillRect(-120, -5, 194, 6);
-  c.fillStyle = "#596579";
-  c.fillRect(-120, -6, 194, 2);
-  c.save();
-  c.filter = "brightness(0.35)";
-  for (let i = 5; i > 0; i--) c.drawImage(logo, -139 + i, -190 + i, 278, 179.54);
-  c.restore();
-  c.shadowColor = nightLevel > 0.5 ? "#52dcff" : "#18314b88";
+  for (const x of [-172, -110, -48, -4]) c.fillRect(x, 185, 5, 56);
+  c.fillRect(-187, 205, 206, 5);
+  c.fillStyle = "#6b7789";
+  c.fillRect(-187, 204, 206, 2);
+  c.shadowColor = nightLevel > 0.5 ? "#8fe3ff" : "#18314b66";
   c.shadowBlur = W * (2e-3 + nightLevel * 9e-3);
-  c.drawImage(logo, -139, -190, 278, 179.54);
+  c.drawImage(sign, -207, -9, 413, 268);
   c.restore();
 }
 function stamp(c, W, H) {
@@ -229,7 +225,6 @@ export function paint(canvas, t, exporting = true) {
   c.drawImage(bg, 0, 0, W, H);
   c.fillStyle = "rgba(5,13,48," + intensity * 0.79 + ")";
   c.fillRect(0, 0, W, H);
-  if (bg === mall) roofSign(c, W, H, intensity);
   const mid = p.reduce(([x, y], [a, b]) => [x + a / 4, y + b / 4], [0, 0]);
   const size2 = Math.max(...p.map(([x, y]) => Math.hypot(x - mid[0], y - mid[1])));
   if (intensity > 0.01) {
@@ -245,6 +240,7 @@ export function paint(canvas, t, exporting = true) {
     c.fillRect(0, 0, W, H);
     c.restore();
   }
+  if (bg === mall) roofSign(c, W, H, intensity);
   const sw = Math.max(64, Math.round(Math.min(W * 1.1, scale * val[0] * W * 1.35))), sh = Math.max(32, Math.round(sw * val[1] / val[0]));
   if (content(sw, sh, val[2], t, exporting)) {
     c.save();

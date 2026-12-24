@@ -1,4 +1,4 @@
-const C='led-20',F=["./","manifest.webmanifest","logo-180.png","logo-192.png","logo-512.png","fonts/f0.woff2","fonts/f1.woff2","fonts/f2.woff2","fonts/f3.woff2","fonts/f4.woff2","fonts/f5.woff2","fonts/f6.woff2","fonts/f7.woff2"];
+const C='led-28',F=["./","manifest.webmanifest","moon.webp","sky.js","moonmap.js","astro.webp","logo-180.png","logo-192.png","logo-512.png","fonts/p-cyr.woff2","fonts/p-ext.woff2","fonts/p-lat.woff2","fonts/m-cyr.woff2","fonts/m-ext.woff2","fonts/m-lat.woff2"];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('led-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // сначала свежая версия из сети, без интернета сохранённая

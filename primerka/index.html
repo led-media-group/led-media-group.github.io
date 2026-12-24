@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#121213"><title>Примерка LED-экрана · LED Media Group</title>
 <link rel="icon" href="logo.webp"><link rel="stylesheet" href="style.css">
 
-</head><body>
+</head><body><div class="sky" aria-hidden="true"><i></i><i></i><img class="mn" alt="" src="../moon.webp"></div>
 <script>if(window.parent!==window)document.documentElement.classList.add("emb")</script>
 <header><div class="wrap row"><span id="brand"><img id="mark" src="logo.webp" alt="LED Media Group" width="110" height="72"></span><a class="back" href="../">← К расчёту</a></div></header>
 <main class="wrap">
@@ -35,4 +35,16 @@
 <dialog id="modal" class="glass"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Закрыть">×</button></div><div id="details"></div>
 <img id="snapshot" alt="Готовая примерка" hidden><button id="saveImage" class="primary" hidden>Открыть меню сохранения</button>
 <div id="sharing" hidden><button id="sharePhoto">Фото</button><button id="shareMovie">Видео · 8 сек</button></div></dialog>
-<script type="module" src="app.js"></script></body></html>
+<script type="module" src="app.js"></script><style id="skycss">
+.sky,.sky i{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none}.sky{position:absolute;bottom:auto;height:100vh;z-index:-1;overflow:hidden}
+.sky i{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='520'%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23f0c868' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23f0c868' stop-opacity='0'/%3E%3C/radialGradient%3E%3Ccircle cx='24' cy='347' r='5.4' fill='url(%23g)'/%3E%3Ccircle cx='24' cy='347' r='1.36' fill='%23fff0c4'/%3E%3Ccircle cx='276' cy='443' r='5.0' fill='url(%23g)'/%3E%3Ccircle cx='276' cy='443' r='1.26' fill='%23fff0c4'/%3E%3Ccircle cx='248' cy='76' r='4.1' fill='url(%23g)'/%3E%3Ccircle cx='248' cy='76' r='1.02' fill='%23fff0c4'/%3E%3Ccircle cx='139' cy='349' r='6.3' fill='url(%23g)'/%3E%3Ccircle cx='139' cy='349' r='1.58' fill='%23fff0c4'/%3E%3Ccircle cx='268' cy='445' r='6.0' fill='url(%23g)'/%3E%3Ccircle cx='268' cy='445' r='1.50' fill='%23fff0c4'/%3E%3Ccircle cx='169' cy='402' r='4.4' fill='url(%23g)'/%3E%3Ccircle cx='169' cy='402' r='1.09' fill='%23fff0c4'/%3E%3Ccircle cx='113' cy='457' r='5.8' fill='url(%23g)'/%3E%3Ccircle cx='113' cy='457' r='1.44' fill='%23fff0c4'/%3E%3Ccircle cx='157' cy='344' r='4.4' fill='url(%23g)'/%3E%3Ccircle cx='157' cy='344' r='1.10' fill='%23fff0c4'/%3E%3Ccircle cx='121' cy='191' r='4.3' fill='url(%23g)'/%3E%3Ccircle cx='121' cy='191' r='1.07' fill='%23fff0c4'/%3E%3C/svg%3E") 0 0/400px 520px;animation:tw 5s ease-in-out infinite alternate}
+.sky i+i{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='520'%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23f0c868' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23f0c868' stop-opacity='0'/%3E%3C/radialGradient%3E%3Ccircle cx='278' cy='22' r='4.0' fill='url(%23g)'/%3E%3Ccircle cx='278' cy='22' r='1.01' fill='%23fff0c4'/%3E%3Ccircle cx='325' cy='476' r='4.5' fill='url(%23g)'/%3E%3Ccircle cx='325' cy='476' r='1.12' fill='%23fff0c4'/%3E%3Ccircle cx='350' cy='203' r='4.5' fill='url(%23g)'/%3E%3Ccircle cx='350' cy='203' r='1.13' fill='%23fff0c4'/%3E%3Ccircle cx='256' cy='371' r='5.2' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='371' r='1.29' fill='%23fff0c4'/%3E%3Ccircle cx='156' cy='385' r='5.8' fill='url(%23g)'/%3E%3Ccircle cx='156' cy='385' r='1.44' fill='%23fff0c4'/%3E%3Ccircle cx='107' cy='203' r='4.9' fill='url(%23g)'/%3E%3Ccircle cx='107' cy='203' r='1.22' fill='%23fff0c4'/%3E%3Ccircle cx='362' cy='429' r='4.8' fill='url(%23g)'/%3E%3Ccircle cx='362' cy='429' r='1.19' fill='%23fff0c4'/%3E%3Ccircle cx='301' cy='301' r='5.5' fill='url(%23g)'/%3E%3Ccircle cx='301' cy='301' r='1.37' fill='%23fff0c4'/%3E%3C/svg%3E") 60px 40px/460px 598px;animation-duration:7s;animation-delay:-3s}
+.sky .mn{position:absolute;right:-160px;top:-122px;width:256px;height:256px;max-width:none;transform:rotate(-38deg)}
+body[data-view=calc] .sky .mn,body[data-view=rent] .sky .mn{right:-150px;top:-6px;width:270px;height:270px}.emb .sky .mn{right:-120px;top:-60px;width:210px;height:210px}
+@media(min-width:861px){.sky .mn,body[data-view=calc] .sky .mn,body[data-view=rent] .sky .mn{right:-20.5vw;top:-10vw;width:38vw;height:38vw}}
+.fly{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;overflow:hidden}.fly div{position:absolute;left:0;top:0;width:88px;height:99px;background-size:800% 600%;opacity:0;transition:opacity 1s;will-change:transform}@media(min-width:861px){.fly div{width:160px;height:180px}}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.logo,#mark{filter:drop-shadow(0 0 7px #ffffff4d) drop-shadow(0 0 22px #ffd98a59);animation:sway 7s ease-in-out infinite;will-change:transform}
+@keyframes sway{0%,100%{transform:perspective(900px) rotateY(-7deg) rotate(-1.2deg)}50%{transform:perspective(900px) rotateY(7deg) rotate(1.2deg)}}
+@media(prefers-reduced-motion:reduce){.sky i,.logo,#mark{animation:none}}
+</style><script src="../sky.js"></script></body></html>

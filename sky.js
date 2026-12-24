@@ -56,3 +56,55 @@ startMan();if(document.readyState==='complete')startMoon();else addEventListener
 if(still)return;
 var last=0,n=0;(function tick(t){requestAnimationFrame(tick);if(t-last<30)return;var dt=Math.min(.1,(t-last)/1000)||0;last=t;if(busy())return;man(dt);if(moon&&scrollY<innerHeight&&n++%3===0)moon(dt*3)})(0);
 })();
+
+// ---- секретный приз: нажали на астронавта, он превращается в подарок ----
+(function(){
+var base=document.currentScript.src.replace(/sky\.js.*$/,''),KEY='led-prize',won=false,open=false;
+var ITEMS=[['Модули','4 шт.'],['Карты','2 шт.'],['Блоки питания','2 шт.']];
+var has=function(){try{return won||localStorage.getItem(KEY)==='1'}catch(e){return won}};
+window.prizeLine=function(){return has()?'Секретный приз: модули 4 шт., карты 2 шт., блоки питания 2 шт.':null};
+// приз сам дописывается в заявку, которая уходит в Telegram
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="t.me/LeD_Moscow777?text="]');if(a&&has()&&a.href.indexOf(encodeURIComponent('Секретный приз'))<0)a.href+=encodeURIComponent('\n'+window.prizeLine())},true);
+var st=document.createElement('style');st.textContent=
+'.prize{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:#070708f2;opacity:0;transition:opacity .45s;overflow:auto;box-sizing:border-box}.prize.in{opacity:1}'+
+'.prize .pz{margin:auto;width:100%;max-width:420px;text-align:center;color:#f4f2ee}'+
+'.prize .pzt{margin:0 0 10px;font:600 clamp(24px,6.6vw,34px)/1.22 Playfair,"Playfair Display",Georgia,serif;text-transform:uppercase;color:#f0cf86;letter-spacing:.02em}'+
+'.prize .gift{position:relative;display:block;width:240px;height:240px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 0 34px #e9bd6066);transition:transform .8s cubic-bezier(.2,1.2,.35,1)}'+
+'.prize .gift i{position:absolute;inset:0;background:url("'+base+'gift.webp") 0 0/200% 100%;transition:transform .7s cubic-bezier(.3,.1,.4,1),opacity .6s}.prize .gift i+i{background-position:100% 0}'+
+'.prize .gift.rdy{animation:gsh 2.2s ease-in-out infinite}.prize .gift.opn i+i{transform:translate(70px,-190px) rotate(38deg);opacity:0}'+
+'@keyframes gsh{0%,60%,100%{transform:none}66%,78%{transform:rotate(-4deg) scale(1.04)}72%,84%{transform:rotate(4deg) scale(1.04)}}'+
+'.prize .gift:focus,.prize .gift:focus-visible,.prize .ok1:focus{outline:none!important;box-shadow:none!important}.prize .tip{margin:14px 0 0;font-size:16px;color:#c9c5bd}'+
+'.prize .card{box-sizing:border-box;border:1px solid #d8b46a;border-radius:24px;background:#141415;padding:26px 24px 24px;opacity:0;transform:translateY(40px) scale(.94);transition:opacity .5s,transform .6s cubic-bezier(.2,1.1,.4,1)}.prize .card.in{opacity:1;transform:none}'+
+'.prize .row1{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid #ffffff1c;font-size:18px;text-align:left}.prize .row1 b{font-size:20px;color:#f0cf86;white-space:nowrap}'+
+'.prize .add{margin:20px 0 6px;font-size:15px;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.05em}'+
+'.prize .ok1{display:block;width:100%;min-height:54px;margin-top:18px;border:0;border-radius:27px;background:linear-gradient(100deg,#d8b46a,#f5e2ae 50%,#d8b46a);color:#17140c;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}'+
+'.prize em{position:absolute;left:50%;top:42%;width:8px;height:13px;border-radius:2px;pointer-events:none}'+
+'@media(max-height:620px){.prize .gift{width:180px;height:180px}}@media(prefers-reduced-motion:reduce){.prize *{animation:none!important;transition:none!important}}';
+document.head.appendChild(st);
+var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+var man=function(){return document.querySelector('.fly div')};
+// он летает позади страницы, поэтому попадание считаем сами; кнопки и таблички не трогаем
+var hit=function(e){var m=man();if(open||!m||getComputedStyle(m).opacity<.5)return false;
+  if(e.target.closest&&e.target.closest('button,a,input,select,textarea,label,summary,canvas:not(.mn),video,dialog,nav,header:not(.hero):not(:has(.hero)),.p,.tcard,.myp,.door,.glass,.ask,.biz,.hire,.reel,.fitbox,.prize'))return false;
+  var r=m.getBoundingClientRect(),k=e.pointerType==='mouse'?.42:.52;return Math.abs(e.clientX-r.left-r.width/2)<r.width*k&&Math.abs(e.clientY-r.top-r.height/2)<r.height*k};
+var dn=null;
+document.addEventListener('pointerdown',function(e){dn=hit(e)?[e.clientX,e.clientY]:null},true);
+document.addEventListener('pointerup',function(e){if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<14)gift();dn=null},true);
+document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')document.documentElement.style.cursor=hit(e)?'pointer':''},{passive:true});
+function boom(box){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!box.animate)return;var C=['#f0cf86','#d8b46a','#fff3d0','#12d7ff','#ff2fd0'];
+  for(var i=0;i<46;i++){var c=el('em');c.style.background=C[i%5];box.appendChild(c);var a=Math.random()*6.283,r=90+Math.random()*190,x=Math.cos(a)*r,y=Math.sin(a)*r-90;
+    c.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+x+'px,'+y+'px) rotate('+Math.random()*500+'deg)',opacity:1,offset:.45,easing:'ease-in'},{transform:'translate('+x*1.15+'px,'+(y+330)+'px) rotate('+Math.random()*1100+'deg)',opacity:0}],{duration:1700+Math.random()*900,easing:'cubic-bezier(.1,.7,.4,1)',fill:'forwards'}).onfinish=function(){this.effect.target.remove()}}}
+function gift(){open=true;document.documentElement.style.cursor='';
+  var m=man(),r=m.getBoundingClientRect(),back=document.activeElement,o=el('div','prize'),z=el('div','pz'),h=el('p','pzt','Вы выиграли секретный приз'),g=el('button','gift'),t=el('p','tip','Нажмите на подарок');
+  o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Секретный приз');g.type='button';g.setAttribute('aria-label','Открыть подарок');g.append(el('i'),el('i'));z.append(h,g,t);o.appendChild(z);document.body.appendChild(o);
+  // подарок появляется на месте астронавта и вылетает в центр
+  var q=g.getBoundingClientRect();g.style.transition='none';g.style.transform='translate('+(r.left+r.width/2-q.left-q.width/2)+'px,'+(r.top+r.height/2-q.top-q.height/2)+'px) scale(.3) rotate(-200deg)';g.offsetWidth;g.style.transition='';
+  m.style.visibility='hidden';o.classList.add('in');g.style.transform='';var born=Date.now();setTimeout(function(){if(!g.classList.contains('opn'))g.classList.add('rdy')},900);g.focus({preventScroll:true});
+  var close=function(){o.classList.remove('in');m.style.visibility='';document.removeEventListener('keydown',key);setTimeout(function(){o.remove();open=false;if(back&&back.focus)back.focus({preventScroll:true})},450)};
+  var key=function(e){if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();(o.querySelector('.ok1')||g).focus()}};document.addEventListener('keydown',key);
+  g.onclick=function(){if(Date.now()-born<500||g.classList.contains('opn'))return;g.classList.remove('rdy');g.classList.add('opn');won=true;try{localStorage.setItem(KEY,'1')}catch(e){}boom(z);
+    setTimeout(function(){var c=el('div','card');c.appendChild(el('p','pzt','Ваш приз'));ITEMS.forEach(function(x){var w=el('div','row1');w.append(el('span','',x[0]),el('b','',x[1]));c.appendChild(w)});
+      c.append(el('p','add','Это приложится к вашему заказу'),el('p','pzt','Поздравляем!'));c.lastChild.style.margin='0';var b=el('button','ok1','Забрать приз');b.type='button';b.onclick=close;c.appendChild(b);
+      [h,g,t].forEach(function(x){x.remove()});z.appendChild(c);c.offsetWidth;c.classList.add('in');b.focus({preventScroll:true})},800)};
+  z.style.position='relative'}
+})();

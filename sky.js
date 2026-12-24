@@ -89,11 +89,19 @@ var hit=function(e){var m=man();if(open||!m||getComputedStyle(m).opacity<.5)retu
   var r=m.getBoundingClientRect(),k=e.pointerType==='mouse'?.42:.52;return Math.abs(e.clientX-r.left-r.width/2)<r.width*k&&Math.abs(e.clientY-r.top-r.height/2)<r.height*k};
 var dn=null;
 document.addEventListener('pointerdown',function(e){dn=hit(e)?[e.clientX,e.clientY]:null},true);
-document.addEventListener('pointerup',function(e){if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<14)gift();dn=null},true);
+document.addEventListener('pointerup',function(e){if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<14)(has()?again:gift)();dn=null},true);
 document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')document.documentElement.style.cursor=hit(e)?'pointer':''},{passive:true});
 function boom(box){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!box.animate)return;var C=['#f0cf86','#d8b46a','#fff3d0','#12d7ff','#ff2fd0'];
   for(var i=0;i<46;i++){var c=el('em');c.style.background=C[i%5];box.appendChild(c);var a=Math.random()*6.283,r=90+Math.random()*190,x=Math.cos(a)*r,y=Math.sin(a)*r-90;
     c.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+x+'px,'+y+'px) rotate('+Math.random()*500+'deg)',opacity:1,offset:.45,easing:'ease-in'},{transform:'translate('+x*1.15+'px,'+(y+330)+'px) rotate('+Math.random()*1100+'deg)',opacity:0}],{duration:1700+Math.random()*900,easing:'cubic-bezier(.1,.7,.4,1)',fill:'forwards'}).onfinish=function(){this.effect.target.remove()}}}
+// приз одноразовый: второй раз подарка нет, только напоминание о том, что уже закреплено
+function again(){open=true;document.documentElement.style.cursor='';
+  var back=document.activeElement,o=el('div','prize'),z=el('div','pz'),c=el('div','card'),b=el('button','ok1','Хорошо');
+  o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Ваш приз уже закреплён за вами');z.style.position='relative';
+  c.appendChild(el('p','pzt','Ваш приз уже закреплён за вами'));ITEMS.forEach(function(x){var w=el('div','row1');w.append(el('span','',x[0]),el('b','',x[1]));c.appendChild(w)});c.appendChild(el('p','add','Он приложится к вашему заказу'));
+  var close=function(){o.classList.remove('in');document.removeEventListener('keydown',key);setTimeout(function(){o.remove();open=false;if(back&&back.focus)back.focus({preventScroll:true})},450)};
+  var key=function(e){if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();b.focus()}};document.addEventListener('keydown',key);
+  b.type='button';b.onclick=close;c.appendChild(b);z.appendChild(c);o.appendChild(z);document.body.appendChild(o);o.offsetWidth;o.classList.add('in');c.classList.add('in');b.focus({preventScroll:true})}
 function gift(){open=true;document.documentElement.style.cursor='';
   var m=man(),r=m.getBoundingClientRect(),back=document.activeElement,o=el('div','prize'),z=el('div','pz'),h=el('p','pzt','Вы выиграли секретный приз'),g=el('button','gift'),t=el('p','tip','Нажмите на подарок');
   o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Секретный приз');g.type='button';g.setAttribute('aria-label','Открыть подарок');g.append(el('i'),el('i'));z.append(h,g,t);o.appendChild(z);document.body.appendChild(o);
